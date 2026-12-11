@@ -1,0 +1,15 @@
+digraph simon {
+  rankdir=LR; node [shape=circle, fontname="Helvetica", fontsize=11, width=1.1, fixedsize=true]; edge [fontname="Helvetica", fontsize=9];
+  start [shape=point, width=0.15, fixedsize=true]; start -> IDLE [label="SW9 reset"];
+  IDLE -> ADD [label="KEY0"];
+  ADD -> PRE [label="append random step\nlevel + 1"];
+  PRE -> SHOW_ON [label="0.6 s"];
+  SHOW_ON -> SHOW_OFF [label="on time"];
+  SHOW_OFF -> SHOW_ON [label="more steps\nidx + 1"];
+  SHOW_OFF -> INPUT [label="last step shown"];
+  INPUT -> INPUT [label="1) correct, not last: idx + 1\n2) invalid switches: ignored,\nLEDR9 flashes"];
+  INPUT -> ADD [label="round complete\nlevel < MAX_LEVEL"];
+  INPUT -> FAIL [label="wrong step"];
+  INPUT -> WIN [label="level = MAX_LEVEL"];
+  FAIL -> ADD [label="KEY0"]; WIN -> ADD [label="KEY0"];
+}
